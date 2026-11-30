@@ -161,15 +161,12 @@ V.programma=()=>`
 <h2 class="sec">Programma</h2>
 <p class="lead">Il programma cambia di giorno in giorno. Scegli una giornata.</p>
 ${daysStrip()}
-<h2 class="sec" style="font-size:26px">Come è fatta la settimana</h2>
-<p class="lead">${tag('ex','Esempio')} Schema tipico delle ultime edizioni: prima i volontari preparano i campi gara, poi le gare, una giornata con il convegno, il Master l'ultimo giorno.</p>
-<div class="tbl"><table><thead><tr><th>Fase</th><th>Chi</th><th>Giorni</th></tr></thead><tbody>
-<tr><td>Montaggio dei campi gara</td><td>Volontari e giudici</td><td>da definire</td></tr>
-<tr><td>Registrazione e controllo materiali</td><td>Atleti</td><td>da definire</td></tr>
-<tr><td>Prove di qualificazione</td><td>Atleti, giudici, pubblico</td><td>da definire</td></tr>
+<h2 class="sec" style="font-size:26px">Cosa si può vedere</h2>
+<p class="lead">${tag('ex','Esempio')} I giorni con gare aperte al pubblico, il convegno e il Master, la finale. Le date arriveranno con il programma ufficiale.</p>
+<div class="tbl"><table><thead><tr><th>Appuntamento</th><th>Per chi</th><th>Quando</th></tr></thead><tbody>
+<tr><td>Prove di qualificazione</td><td>Pubblico, scuole</td><td>da definire</td></tr>
 <tr><td>Convegno</td><td>Tutti, su iscrizione</td><td>da definire</td></tr>
-<tr><td>Master e premiazioni</td><td>Finalisti, pubblico</td><td>da definire</td></tr>
-<tr><td>Smontaggio e partenza</td><td>Volontari</td><td>da definire</td></tr>
+<tr><td>Master e premiazioni</td><td>Pubblico</td><td>da definire</td></tr>
 </tbody></table></div>
 <p class="k" style="margin-top:14px">Regolamento, iscrizioni e risultati ufficiali sono sul sito della SIA. ${tag('todo','Link da inserire')}</p>`;
 
@@ -243,11 +240,7 @@ V.mangiare=()=>`
 <h2 class="sec">Mangiare e servizi</h2>
 <p class="lead">Attenzione agli orari di domenica 30 maggio, mercoledì 2 giugno e domenica 6 giugno.</p>
 <details open><summary>Caffetteria di Villa Piazzo</summary><div class="in"><p>Bar e ristorante nel parco, cucina a km 0, menu vegetariano.</p><p class="k">villapiazzo@pacefuturo.it · 331 1829985</p>${tag('chk','Orari del 2018, da riconfermare')}</div></details>
-<details><summary>Pasti per atleti, staff e accompagnatori</summary><div class="in"><p>${tag('ex','Esempio')} Chi ha diritto a quale pasto, giorno per giorno.</p><div class="tbl"><table><thead><tr><th>Pasto</th><th>Atleti</th><th>Volontari e giudici</th><th>Accompagnatori</th></tr></thead><tbody>
-<tr><td>Colazione</td><td>Nei giorni di gara</td><td>Tutti i giorni</td><td>A pagamento</td></tr>
-<tr><td>Pranzo al sacco</td><td>Nei giorni di gara</td><td>Tutti i giorni</td><td>A pagamento</td></tr>
-<tr><td>Cena finale</td><td>Sì</td><td>Sì</td><td>A pagamento, su prenotazione</td></tr>
-</tbody></table></div></div></details>
+<details><summary>Pasti per atleti, volontari e giudici</summary><div class="in"><p>Le informazioni su pasti e alloggio compresi nell'iscrizione arrivano direttamente dalla SIA a chi è iscritto. Accompagnatori e visitatori trovano qui sotto bar, ristoranti e negozi.</p></div></details>
 <details><summary>Bar e ristoranti in paese</summary><div class="in">${tag('todo','Da raccogliere sul posto')}</div></details>
 <details><summary>Alimentari</summary><div class="in">${tag('todo','Da raccogliere sul posto')}</div></details>
 <details><summary>Farmacia</summary><div class="in">${tag('todo','Da raccogliere sul posto')}</div></details>
