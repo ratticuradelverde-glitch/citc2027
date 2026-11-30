@@ -56,13 +56,14 @@ main{padding-block:24px 48px}
 .hint{font-size:14px;color:#cfe0cb;margin-top:8px}
 h2.sec{font-size:clamp(28px,4vw,38px);margin:26px 0 6px}
 .lead{color:var(--mute);margin:0 0 16px;max-width:44em}
-.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.roles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .roles a,.tiles a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none}
 .roles a:hover,.tiles a:hover{border-color:var(--rope)}
 .roles i{display:block;width:14px;height:14px;border-radius:50%;margin-bottom:8px}
 .roles b,.tiles b{font-family:"Barlow Condensed";font-size:22px;display:block;line-height:1.1}
 .roles span,.tiles span{font-size:14px;color:var(--mute)}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tbl{overflow-x:auto}.tbl table{border-collapse:collapse;width:100%;font-size:15px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.tbl th{font-weight:600}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .card h3{font-size:23px;margin-bottom:4px}
@@ -128,8 +129,9 @@ const ROLES=[
  {id:'giudici',name:'Giudici ed esaminatori',c:'#2b6cb0',sub:'Ritrovi e briefing',pt:'G1 · Sala giuria',t:'7:15',extra:['Briefing giornaliero in sala giuria','Punto di consegna dei verbali','I criteri riservati non sono su questo sito: arrivano via mail ai soli giudici']},
  {id:'volontari',name:'Volontari',c:'#2f7d3a',sub:'Registrazione e turni',pt:'V1 · Tenda volontari',t:'7:45',extra:['Registrazione e ritiro pass','Punto ristoro staff','Turni nominativi nel gruppo dello staff, non su questo sito','Come segnalare un problema: punto informazioni']},
  {id:'pubblico',name:'Pubblico',c:'#8a5a2b',sub:'Dove guardare, orari',pt:'P1 · Ingresso pubblico',t:'dalle 9:00',extra:['Zone da cui guardare le gare','Vietato entrare nelle aree sotto gli alberi di gara','Orari delle finali','Bagni e acqua potabile','Laboratori per bambini e scuole']},
+ {id:'accompagnatori',name:'Accompagnatori',c:'#c79a1e',sub:'Famiglie e amici degli atleti',pt:'P1 · Ingresso pubblico',t:'quando volete',extra:['Pasti e alloggio non sono compresi nella quota dell\'atleta: vedi Mangiare e servizi','In tenda o camper nell\'area del campo, se previsto, con le regole del campeggio','Si guardano le gare dalle zone del pubblico, come gli spettatori']},
  {id:'sponsor',name:'Sponsor',c:'#7b3fa0',sub:'Area espositiva',pt:'S1 · Area espositiva',t:'8:00',extra:['Allestimento e smontaggio','Carico e scarico','Parcheggio dedicato']}];
-const PAGES=[['home','Home'],['programma','Programma'],['ruoli','Chi sei?'],['arrivare','Come arrivare'],['dormire','Dormire'],['mangiare','Mangiare e servizi'],['emergenze','Emergenze']];
+const PAGES=[['home','Home'],['programma','Programma'],['ruoli','Chi sei?'],['arrivare','Come arrivare'],['campeggio','Campeggio'],['dormire','Dormire'],['mangiare','Mangiare e servizi'],['emergenze','Emergenze']];
 const tag=(k,t)=>`<span class="tag ${k}">${t}</span>`;
 const daysStrip=on=>`<div class="days">${DAYS.map(d=>`<a href="#giorno-${d.id}" class="${d.f?'f ':''}${on===d.id?'on':''}"><span>${d.w}</span><b>${d.n}</b><span>${d.m}</span></a>`).join('')}</div>`;
 const roleCards=()=>`<div class="roles">${ROLES.map(r=>`<a href="#ruolo-${r.id}"><i style="background:${r.c}"></i><b>${r.name}</b><span>${r.sub}</span></a>`).join('')}</div>`;
@@ -149,6 +151,7 @@ ${roleCards()}
 <h2 class="sec">Informazioni pratiche</h2>
 <div class="tiles">
  <a href="#arrivare"><b>Come arrivare</b><span>Navigatore, treno, camper</span></a>
+ <a href="#campeggio"><b>Campeggio</b><span>Tende, camper, bagni</span></a>
  <a href="#dormire"><b>Dormire</b><span>Foresteria e B&amp;B</span></a>
  <a href="#mangiare"><b>Mangiare e servizi</b><span>Bar, negozi, orari</span></a>
  <a href="#emergenze"><b>Emergenze</b><span>112 e primo soccorso</span></a>
@@ -158,6 +161,16 @@ V.programma=()=>`
 <h2 class="sec">Programma</h2>
 <p class="lead">Il programma cambia di giorno in giorno. Scegli una giornata.</p>
 ${daysStrip()}
+<h2 class="sec" style="font-size:26px">Come è fatta la settimana</h2>
+<p class="lead">${tag('ex','Esempio')} Schema tipico delle ultime edizioni: prima i volontari preparano i campi gara, poi le gare, una giornata con il convegno, il Master l'ultimo giorno.</p>
+<div class="tbl"><table><thead><tr><th>Fase</th><th>Chi</th><th>Giorni</th></tr></thead><tbody>
+<tr><td>Montaggio dei campi gara</td><td>Volontari e giudici</td><td>da definire</td></tr>
+<tr><td>Registrazione e controllo materiali</td><td>Atleti</td><td>da definire</td></tr>
+<tr><td>Prove di qualificazione</td><td>Atleti, giudici, pubblico</td><td>da definire</td></tr>
+<tr><td>Convegno</td><td>Tutti, su iscrizione</td><td>da definire</td></tr>
+<tr><td>Master e premiazioni</td><td>Finalisti, pubblico</td><td>da definire</td></tr>
+<tr><td>Smontaggio e partenza</td><td>Volontari</td><td>da definire</td></tr>
+</tbody></table></div>
 <p class="k" style="margin-top:14px">Regolamento, iscrizioni e risultati ufficiali sono sul sito della SIA. ${tag('todo','Link da inserire')}</p>`;
 
 const day=d=>{
@@ -204,9 +217,18 @@ V.arrivare=()=>`
 <div style="margin-top:18px">
 <details open><summary>In auto</summary><div class="in"><p>Da Biella seguire le indicazioni per Pettinengo.</p>${tag('todo','Parcheggi da definire')}</div></details>
 <details><summary>In treno e autobus</summary><div class="in"><p>Stazione più vicina: Biella San Paolo.</p><a class="btn alt" href="${gm('Stazione Biella San Paolo')}" target="_blank" rel="noopener">Stazione su Google Maps</a><br>${tag('chk','Corse bus da verificare')}</div></details>
-<details><summary>In camper</summary><div class="in"><p>Area comunale di Biella, Piazza Sandro Pertini: scarico acque, circa 31 posti.</p><p>Area sosta di Mongrando, Via dei Giovani: acqua, corrente, WC e doccia, 10 € a notte per 2 persone.</p>${tag('chk','Dati di un portale di camperisti')}${tag('todo','Sosta a Pettinengo da definire')}</div></details>
-<details><summary>Area tende</summary><div class="in">${tag('todo','Da concordare con Pacefuturo')}</div></details>
+<details><summary>In camper o con la tenda</summary><div class="in"><p>Aree, servizi e regole sono nella pagina Campeggio.</p><a class="btn alt" href="#campeggio">Vai al campeggio</a></div></details>
 </div>`;
+
+V.campeggio=()=>`
+<h2 class="sec">Campeggio</h2>
+<p class="lead">Per atleti, volontari, giudici e accompagnatori che dormono in tenda o camper. ${tag('todo','Aree e regole da definire con Comune e Pacefuturo')}</p>
+<details open><summary>Area tende</summary><div class="in"><p>Posizione, numero di posti e come raggiungerla dal parcheggio.</p>${tag('todo','Da definire')}</div></details>
+<details><summary>Area camper</summary><div class="in"><p>Posizione a Pettinengo e se ci sono acqua, scarico ed elettricità. Nelle ultime edizioni il campeggio era senza corrente e senza scarico.</p><p>Aree attrezzate più vicine: Biella, Piazza Sandro Pertini (scarico acque, circa 31 posti); Mongrando, Via dei Giovani (acqua, corrente, WC, doccia, 10 € a notte per 2 persone).</p>${tag('chk','Aree esterne: dati di un portale di camperisti')}</div></details>
+<details><summary>Bagni e docce</summary><div class="in"><p>Dove sono, orari, come tenerli puliti, cosa fare se manca qualcosa.</p>${tag('todo','Da definire')}</div></details>
+<details><summary>Regole del campo</summary><div class="in"><ul><li>Silenzio di notte negli orari indicati</li><li>Raccolta differenziata nei punti segnati</li><li>Niente fuochi liberi</li><li>Il parco è un luogo storico: niente chiodi o corde sugli alberi fuori dalle aree di gara</li></ul>${tag('ex','Esempio')}</div></details>
+<details><summary>Arrivo e partenza</summary><div class="in"><p>Giorno e ora da cui si può montare la tenda, e ora del check-out.</p>${tag('todo','Da definire')}</div></details>
+<details><summary>Cosa portare</summary><div class="in"><ul><li>Borraccia e tazza personali</li><li>Torcia frontale</li><li>Prolunga lunga, se avete un camper e la corrente sarà disponibile</li><li>Abbigliamento per la pioggia: a fine maggio a 700 metri può fare fresco la sera</li></ul></div></details>`;
 
 V.dormire=()=>`
 <h2 class="sec">Dormire</h2>
@@ -221,6 +243,11 @@ V.mangiare=()=>`
 <h2 class="sec">Mangiare e servizi</h2>
 <p class="lead">Attenzione agli orari di domenica 30 maggio, mercoledì 2 giugno e domenica 6 giugno.</p>
 <details open><summary>Caffetteria di Villa Piazzo</summary><div class="in"><p>Bar e ristorante nel parco, cucina a km 0, menu vegetariano.</p><p class="k">villapiazzo@pacefuturo.it · 331 1829985</p>${tag('chk','Orari del 2018, da riconfermare')}</div></details>
+<details><summary>Pasti per atleti, staff e accompagnatori</summary><div class="in"><p>${tag('ex','Esempio')} Chi ha diritto a quale pasto, giorno per giorno.</p><div class="tbl"><table><thead><tr><th>Pasto</th><th>Atleti</th><th>Volontari e giudici</th><th>Accompagnatori</th></tr></thead><tbody>
+<tr><td>Colazione</td><td>Nei giorni di gara</td><td>Tutti i giorni</td><td>A pagamento</td></tr>
+<tr><td>Pranzo al sacco</td><td>Nei giorni di gara</td><td>Tutti i giorni</td><td>A pagamento</td></tr>
+<tr><td>Cena finale</td><td>Sì</td><td>Sì</td><td>A pagamento, su prenotazione</td></tr>
+</tbody></table></div></div></details>
 <details><summary>Bar e ristoranti in paese</summary><div class="in">${tag('todo','Da raccogliere sul posto')}</div></details>
 <details><summary>Alimentari</summary><div class="in">${tag('todo','Da raccogliere sul posto')}</div></details>
 <details><summary>Farmacia</summary><div class="in">${tag('todo','Da raccogliere sul posto')}</div></details>
